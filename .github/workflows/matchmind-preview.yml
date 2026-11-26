@@ -27,7 +27,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: kennedychinazam/matchmind
-          ref: 8b750a9c8110536e701ce746224ced15be4195b5
+          ref: 97c6ed52f0ae7df87848109d90f51ff5564debd9
           path: source
           persist-credentials: false
       - uses: actions/setup-node@v4
