@@ -27,7 +27,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: kennedychinazam/matchmind
-          ref: codex/wo62b-public-release-20261110
+          ref: 8b750a9c8110536e701ce746224ced15be4195b5
           path: source
           persist-credentials: false
       - uses: actions/setup-node@v4
