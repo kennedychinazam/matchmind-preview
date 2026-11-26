@@ -26,7 +26,7 @@ jobs:
         run: node --test test/forecast-verification.test.mjs
       - name: Read deployed preview and verify mobile consumers
         env:
-          MM_EXPECTED_COMMIT: a3fb8938a56593acee2821f5e3109fa0ac24bc89
+          MM_EXPECTED_COMMIT: cccdfb6d3b7511bba0e4af37aeecf7c734d6a69f
         run: |
           set -euo pipefail
           export MM_TEST_CHROMIUM="$(command -v google-chrome || command -v chromium)"
