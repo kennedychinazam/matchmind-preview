@@ -1,0 +1,41 @@
+name: MatchMind read-only preview acceptance
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  acceptance:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: kennedychinazam/matchmind
+          ref: cccdfb6d3b7511bba0e4af37aeecf7c734d6a69f
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.19.0'
+      - name: Install the existing browser test driver
+        run: npm install --no-save --no-audit --no-fund playwright-core@1.63.0
+      - name: Verify forecast acceptance oracle
+        run: node --test test/forecast-verification.test.mjs
+      - name: Read deployed preview and verify mobile consumers
+        env:
+          MM_EXPECTED_COMMIT: a3fb8938a56593acee2821f5e3109fa0ac24bc89
+        run: |
+          set -euo pipefail
+          export MM_TEST_CHROMIUM="$(command -v google-chrome || command -v chromium)"
+          node staging/mirror/verify-hosted.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: readonly-preview-acceptance
+          path: |
+            real-preview-*.png
+            real-preview-*.json
+          retention-days: 7
